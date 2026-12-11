@@ -11,6 +11,8 @@ export function publicEditionDocument(report: string, edition: Edition): string 
   heading.textContent = output.title
   output.body.append(heading)
   for (const item of edition.sections) {
+    // 独立 HTML 只允许公开分项；内阅项及其文字一律不得出现在公开文件里。
+    if (item.audience !== 'public') continue
     const section = output.createElement('section')
     const title = output.createElement('h2')
     title.textContent = `${evidenceKinds[item.kind].label} · ${item.title}`
